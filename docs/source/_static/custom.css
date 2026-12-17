@@ -1,0 +1,177 @@
+/* ==== Base do template-tutoriais (adaptada ao Sphinx + sphinx_rtd_theme) ==== */
+
+/* 1. Destrava a largura máxima do contêiner principal */
+.wy-nav-content {
+    max-width: none !important;
+    width: 100% !important;
+}
+
+/* 2. Remove o limite de largura do bloco de texto interno */
+.rst-content {
+    max-width: none !important;
+}
+
+/* 3. Imagens ocupam a largura útil, com borda elegante.
+      Sem !important no width: figuras com ":width:" (ex.: capa) mantêm o tamanho definido. */
+.rst-content img {
+    width: 100%;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 28px auto !important;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+}
+
+.rst-content img:hover {
+    transform: scale(1.01);
+}
+
+/* --- POPUP / LIGHTBOX --- */
+#lightbox-overlay {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    cursor: zoom-out;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#lightbox-overlay.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#lightbox-overlay.visible {
+    opacity: 1;
+}
+
+#lightbox-image {
+    max-width: 90%;
+    max-height: 90%;
+    width: auto;
+    margin: 0 !important;
+    border: 4px solid white;
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    cursor: default;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+#lightbox-overlay.visible #lightbox-image {
+    transform: scale(1);
+}
+
+#lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    user-select: none;
+}
+
+#lightbox-close:hover {
+    color: #ccc;
+    transform: scale(1.1);
+}
+
+/* Menu lateral: títulos e links longos quebram linha */
+.wy-menu-vertical p.caption,
+.wy-menu-vertical span.caption-text,
+.wy-menu-vertical a {
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    line-height: 1.4 !important;
+}
+
+.wy-menu-vertical p.caption {
+    margin-bottom: 8px !important;
+}
+
+/* ==== Barra de ferramentas (tamanho do texto / imprimir) ==== */
+#barra-ferramentas {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+#barra-ferramentas .rotulo {
+    font-size: 14px;
+    color: #555;
+    font-weight: bold;
+}
+
+#barra-ferramentas button {
+    padding: 6px 12px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #f8f9fa;
+}
+
+#barra-ferramentas button.imprimir {
+    background-color: #0056b3;
+    color: white;
+    padding: 6px 16px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    margin-left: 10px;
+}
+
+@media print {
+    #barra-ferramentas,
+    #lightbox-overlay {
+        display: none !important;
+    }
+}
+
+/* ==== Classes próprias do Manual de Consulta do PNCP ==== */
+
+/* Destaque de células de tabela (roles :destaque-amarelo-claro: e :destaque-azul-claro:) */
+.destaque-amarelo-claro {
+    background-color: #fff3b0;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.destaque-azul-claro {
+    background-color: #d6e9ff;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+/* Subtítulos da página de Estrutura Organizacional (.. rst-class:: texto-grande-destaque) */
+.rst-content p.texto-grande-destaque {
+    font-size: 1.25em;
+    font-weight: bold;
+    color: #0b3d6e;
+    margin-top: 1.6em;
+    border-bottom: 2px solid #d6e9ff;
+    padding-bottom: 4px;
+}
+
+/* Tabelas com a última coluna quebrando linha (:class: quebra-linha-ultima-coluna) */
+table.quebra-linha-ultima-coluna td:last-child,
+table.quebra-linha-ultima-coluna th:last-child {
+    white-space: normal !important;
+    word-break: break-word;
+}
