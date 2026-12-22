@@ -222,3 +222,39 @@ table th {
 .wy-table-responsive {
     overflow-x: auto !important;
 }
+
+/* ==== Barra de ferramentas: versão compacta ==== */
+#barra-ferramentas {
+    gap: 4px;
+    margin: 4px 0;
+}
+
+#barra-ferramentas .rotulo {
+    font-size: 12px;
+    font-weight: normal;
+    color: #6c757d;
+    margin-right: 2px;
+}
+
+#barra-ferramentas button,
+#barra-ferramentas button.imprimir {
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.5;
+    color: #495057;
+    background: transparent;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+#barra-ferramentas button.imprimir {
+    margin-left: 6px;
+}
+
+#barra-ferramentas button:hover {
+    background: #f1f3f5;
+    color: #0056b3;
+    border-color: #0056b3;
+}
