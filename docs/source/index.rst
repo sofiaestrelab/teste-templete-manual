@@ -21,14 +21,10 @@ Sumário
    estrutura_organizacional
    historico_de_versoes
    objetivo
+   protocolo_de_comunicacao/index
+   acesso_ao_pncp/index
+   recomendacoes_iniciais/index
+   tabelas_de_dominio/index
+   catalogo_de_servicos/index
    suporte
    glossario
-
-.. Seções do manual completo ainda não copiadas para esta versão de teste.
-   Copie as pastas para docs/source/ e adicione as linhas abaixo ao toctree,
-   entre "objetivo" e "suporte", nesta ordem:
-      protocolo_de_comunicacao/index
-      acesso_ao_pncp/index
-      recomendacoes_iniciais/index
-      tabelas_de_dominio/index
-      catalogo_de_servicos/index
