@@ -6,9 +6,7 @@ build:
     python: "3.11"
   jobs:
     post_build:
-      # Versão completa em página única (equivale ao "manual-completo" do template)
-      - mkdir -p $READTHEDOCS_OUTPUT/html/singlehtml/
-      - sphinx-build -b singlehtml -D language=pt_BR docs/source/ $READTHEDOCS_OUTPUT/html/singlehtml/
+      - python -m sphinx -b singlehtml docs $READTHEDOCS_OUTPUT/html/singlehtml
 
 python:
   install:
